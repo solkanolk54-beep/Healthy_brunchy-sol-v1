@@ -1,0 +1,6 @@
+{
+  "name": "healthy_brunchy sol+",
+  "description": "منصة التغذية العلاجية التفاعلية ومصفوفة التداخلات الدوائية والغذائية وبدائل المكونات وصفات Brunchy المعايَرة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

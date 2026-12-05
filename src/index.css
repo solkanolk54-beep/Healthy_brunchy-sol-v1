@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --hb-canvas: #FAF8F4;
+    --hb-surface: #FFFFFF;
+    --hb-surface-subtle: #F2EFE9;
+    --hb-wood-tint: #EDE6DA;
+    --hb-border: #DDD5C7;
+    --hb-ink: #1D2420;
+    --hb-muted: #57635B;
+    --hb-forest: #183D2E;
+    --hb-forest-hover: #112C21;
+    --hb-wood: #8A5A32;
+  }
+
+  html {
+    font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--hb-canvas);
+    color: var(--hb-ink);
+    font-feature-settings: "kern" 1;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #183D2E;
+    outline-offset: 2px;
+  }
+}
+
+.font-mono-tabular {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

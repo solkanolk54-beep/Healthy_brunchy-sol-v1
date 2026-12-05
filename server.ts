@@ -26,7 +26,10 @@ async function startServer() {
   });
 
   app.get('/api/health', (_req, res) => {
-    res.json({ status: 'ok', service: 'healthy_brunchy sol+ v1' });
+    res.json({
+      status: 'ok',
+      service: 'SOL NutriCare v1 — by Healthy Brunchy SOL+',
+    });
   });
 
   app.use('/api/v1', createApiV1Router());
@@ -48,7 +51,9 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`healthy_brunchy sol+ server listening on http://localhost:${PORT}`);
+    console.log(
+      `SOL NutriCare server (by Healthy Brunchy SOL+) listening on http://localhost:${PORT}`,
+    );
   });
 }
 

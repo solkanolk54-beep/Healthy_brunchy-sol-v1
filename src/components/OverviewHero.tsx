@@ -38,7 +38,10 @@ export function OverviewHero({
         <div className="lg:col-span-6 bg-[#FFFFFF] border border-[#DDD5C7] rounded-2xl p-6 sm:p-10 flex flex-col justify-between gap-8">
           <div className="space-y-5">
             <p className="text-xs font-medium text-[#8A5A32]">
-              منصة التغذية العلاجية المرجعية · النسخة الأولى v1
+              <span dir="ltr" className="font-semibold text-[#183D2E]">
+                SOL NutriCare
+              </span>{' '}
+              <span dir="ltr">by Healthy Brunchy SOL+</span> · منصة التغذية العلاجية المرجعية v1
             </p>
 
             <h1 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold leading-tight text-[#1D2420] headline-balance">

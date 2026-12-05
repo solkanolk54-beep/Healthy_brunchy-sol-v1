@@ -26,15 +26,20 @@ export function TopNav({ activeTab, onSelectTab }: TopNavProps) {
   return (
     <header className="sticky top-0 z-40 bg-[#FAF8F4]/95 backdrop-blur-sm border-b border-[#DDD5C7]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 md:gap-8">
-        {/* Zone 1: Single-element Brand Wordmark */}
+        {/* Zone 1: Brand Wordmark with Sub-Signature */}
         <button
           type="button"
           onClick={() => handleNavClick('overview')}
-          className="text-base sm:text-xl font-bold tracking-tight text-[#183D2E] whitespace-nowrap shrink-0 text-right focus-visible:rounded"
+          className="flex flex-col items-start text-left whitespace-nowrap shrink-0 focus-visible:rounded"
           dir="ltr"
-          aria-label="العودة إلى الصفحة الرئيسية healthy_brunchy sol+"
+          aria-label="العودة إلى الصفحة الرئيسية SOL NutriCare by Healthy Brunchy SOL+"
         >
-          healthy_brunchy sol+
+          <span className="text-base sm:text-xl font-bold tracking-tight text-[#183D2E] leading-none">
+            SOL NutriCare
+          </span>
+          <span className="text-[10px] sm:text-[11px] font-medium text-[#8A5A32] leading-tight mt-0.5">
+            by Healthy Brunchy SOL+
+          </span>
         </button>
 
         {/* Zone 2: 5 concise single-line text navigation links */}

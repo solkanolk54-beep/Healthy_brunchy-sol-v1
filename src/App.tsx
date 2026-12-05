@@ -221,8 +221,11 @@ export default function App() {
       <footer className="border-t border-[#DDD5C7] bg-[#F2EFE9]/70 mt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#57635B]">
           <p>
-            <span dir="ltr" className="font-semibold text-[#183D2E]">
-              healthy_brunchy sol+
+            <span dir="ltr" className="font-bold text-[#183D2E]">
+              SOL NutriCare
+            </span>{' '}
+            <span dir="ltr" className="font-medium text-[#8A5A32]">
+              by Healthy Brunchy SOL+
             </span>{' '}
             · تغذية علاجية محسوبة ودقيقة، بطعم حقيقي وتجربة تفاعلية
           </p>

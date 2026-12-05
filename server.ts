@@ -1,8 +1,9 @@
-import express from 'express';
+import express, { NextFunction, Request, Response } from 'express';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createServer as createViteServer } from 'vite';
+import { createApiV1Router } from './src/server/apiV1Router';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -11,11 +12,24 @@ async function startServer() {
   const app = express();
   const PORT = 3000;
 
-  app.use(express.json());
+  app.use(express.json({ limit: '256kb' }));
+
+  // Handle malformed JSON bodies cleanly without leaking stack traces
+  app.use((err: unknown, _req: Request, res: Response, next: NextFunction) => {
+    if (err instanceof SyntaxError && 'body' in err) {
+      return res.status(400).json({
+        status: 'error',
+        error: 'صيغة JSON المرسلة في الطلب غير سليمة.',
+      });
+    }
+    return next(err);
+  });
 
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok', service: 'healthy_brunchy sol+ v1' });
   });
+
+  app.use('/api/v1', createApiV1Router());
 
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({

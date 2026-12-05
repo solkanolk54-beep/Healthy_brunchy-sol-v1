@@ -443,3 +443,134 @@ export const MEDICAL_AUDIT_POINTS_AR: string[] = [
   'التحقق الصارم من التوقيت الفاصل لليفوثيروكسين قبل القهوة والألياف والكالسيوم (30–60 دقيقة قبل الفطور، 4 ساعات عن الحديد/الكالسيوم).',
   'التأكيد القانوني والطبي الصريح في بداية مسار Intake وفي كل بطاقة تداخل دوائي بعدم تعديل الجرعات الدوائية دون طبيب مختص.',
 ];
+
+export interface ApiV1EndpointSpec {
+  id: string;
+  method: 'GET' | 'POST';
+  path: string;
+  titleAr: string;
+  requestSpecAr: string;
+  responseSpecAr: string;
+  samplePath: string;
+  sampleBody?: string;
+}
+
+export const API_V1_ENDPOINTS: ApiV1EndpointSpec[] = [
+  {
+    id: 'conditions_list',
+    method: 'GET',
+    path: '/api/v1/conditions',
+    titleAr: 'جلب قائمة الحالات الصحية النشطة أو البحث فيها',
+    requestSpecAr: '?category=...&search=...',
+    responseSpecAr: 'قائمة الحالات (id, name_ar, category, summary_ar)',
+    samplePath: '/api/v1/conditions?search=السكري',
+  },
+  {
+    id: 'condition_detail',
+    method: 'GET',
+    path: '/api/v1/conditions/{id}',
+    titleAr: 'جلب تفاصيل حالة صحية محددة وبروتوكولها',
+    requestSpecAr: 'id في المسار (مثل cond_pcos)',
+    responseSpecAr: 'تفاصيل الحالة + المبادئ الغذائية + المحظورات الشائعة',
+    samplePath: '/api/v1/conditions/cond_pcos',
+  },
+  {
+    id: 'medications_list',
+    method: 'GET',
+    path: '/api/v1/medications',
+    titleAr: 'البحث في الأدوية المتاحة في النظام',
+    requestSpecAr: '?search=...',
+    responseSpecAr: 'قائمة الأدوية (id, name_ar, generic_name, general_guidance_ar)',
+    samplePath: '/api/v1/medications',
+  },
+  {
+    id: 'intake_evaluate',
+    method: 'POST',
+    path: '/api/v1/intake/evaluate',
+    titleAr: 'تشغيل التشخيص التمهيدي الموجّه (Intake Smart Flow)',
+    requestSpecAr:
+      '{ "primary_condition_id": "...", "secondary_condition_ids": [], "medication_ids": [], "goal_ar": "..." }',
+    responseSpecAr:
+      'مسار إرشادي مخصص + تنبيهات التداخلات الدوائية + وصفات Brunch المقترحة + إخلاء المسؤولية',
+    samplePath: '/api/v1/intake/evaluate',
+    sampleBody: JSON.stringify(
+      {
+        primary_condition_id: 'cond_pcos',
+        secondary_condition_ids: ['cond_t2dm'],
+        medication_ids: ['med_levothyroxine'],
+        goal_ar: 'تثبيت استجابة الأنسولين وتقليل الالتهاب بوجبات متوازنة',
+      },
+      null,
+      2,
+    ),
+  },
+  {
+    id: 'interactions_check',
+    method: 'POST',
+    path: '/api/v1/interactions/check',
+    titleAr: 'فحص التداخلات الغذائية–الدوائية لقائمة أدوية',
+    requestSpecAr: '{ "medication_ids": ["med_warfarin", "med_levothyroxine"] }',
+    responseSpecAr:
+      'مصفوفة التنبيهات مصنفة حسب الخطورة (avoid, caution_timing, safe) ونصيحة التوقيت',
+    samplePath: '/api/v1/interactions/check',
+    sampleBody: JSON.stringify(
+      {
+        medication_ids: ['med_warfarin', 'med_levothyroxine'],
+      },
+      null,
+      2,
+    ),
+  },
+  {
+    id: 'substitutes_search',
+    method: 'GET',
+    path: '/api/v1/substitutes',
+    titleAr: 'البحث في مكتبة البدائل الفورية وفلترتها حسب الحالة',
+    requestSpecAr: '?q=دقيق&condition_id=cond_celiac',
+    responseSpecAr: 'قائمة البدائل مع حالة الأمان (when_safe_ar, when_caution_or_avoid_ar)',
+    samplePath: '/api/v1/substitutes?q=دقيق&condition_id=cond_celiac',
+  },
+  {
+    id: 'brunch_recipes',
+    method: 'GET',
+    path: '/api/v1/brunch-recipes',
+    titleAr: 'جلب وصفات Brunchy المحسوبة حسب الحالة والماكروز',
+    requestSpecAr: '?condition_id=cond_t2dm&max_prep_time=20',
+    responseSpecAr:
+      'بطاقات الوصفات مع السعرات، البروتين، الكربوهيدرات، الدهون، والألياف',
+    samplePath: '/api/v1/brunch-recipes?condition_id=cond_t2dm&max_prep_time=20',
+  },
+  {
+    id: 'tracker_create_log',
+    method: 'POST',
+    path: '/api/v1/tracker/logs',
+    titleAr: 'تسجيل وجبة/بديل ومؤشرات الطاقة والهضم والأعراض',
+    requestSpecAr:
+      '{ "user_id": "...", "meal_or_substitute_note": "...", "energy_score": 4, "digestion_score": 5, "symptoms_note": "...", "lab_note": "..." }',
+    responseSpecAr: 'تأكيد الحفظ (201 Created) مع السجل المضاف',
+    samplePath: '/api/v1/tracker/logs',
+    sampleBody: JSON.stringify(
+      {
+        user_id: 'user_demo_01',
+        logged_for_date: '2026-12-05',
+        meal_or_substitute_note: 'برنش البيض والأفوكادو + خبز الحنطة السوداء',
+        energy_score: 5,
+        digestion_score: 4,
+        symptoms_note: 'شبع مستقر وراحة هضمية طوال الصباح',
+        lab_note: 'سكر الصائم: 103 mg/dL',
+      },
+      null,
+      2,
+    ),
+  },
+  {
+    id: 'tracker_get_logs',
+    method: 'GET',
+    path: '/api/v1/tracker/logs/{user_id}',
+    titleAr: 'استرجاع سجل المتابعة الزمني للمستخدم',
+    requestSpecAr: '?from=YYYY-MM-DD&to=YYYY-MM-DD',
+    responseSpecAr: 'قائمة السجلات اليومية مع متوسطات الطاقة والهضم لرسم المنحنيات',
+    samplePath: '/api/v1/tracker/logs/user_demo_01?from=2026-11-29&to=2026-12-10',
+  },
+];
+
